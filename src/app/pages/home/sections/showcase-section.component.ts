@@ -1,39 +1,75 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PhoneMockupComponent } from '../../../components/phone-mockup/phone-mockup.component';
 import { LanguageService } from '../../../core/i18n/language.service';
-import { SectionHeadingComponent } from '../../../components/section-heading/section-heading.component';
-
-const COLS = 28;
-const ROWS = 7;
-const PALETTE = ['#1E293B', '#064E3B', '#047857', '#059669', '#10B981'];
 
 @Component({
   selector: 'app-showcase-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SectionHeadingComponent],
-  templateUrl: './showcase-section.component.html',
-  styleUrl: './showcase-section.component.css',
+  imports: [PhoneMockupComponent],
+  template: `
+    <section class="section">
+      <div class="container grid">
+        <div class="phones">
+          <app-phone-mockup theme="light" />
+          <app-phone-mockup class="phones__second" theme="dark" />
+        </div>
+        <div>
+          <h2>{{ i18n.t('home.showcase.title') }}</h2>
+          <p class="lede">{{ i18n.t('home.showcase.lede') }}</p>
+        </div>
+      </div>
+    </section>
+  `,
+  styles: `
+    .section {
+      overflow-x: clip;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-10) var(--space-12);
+      align-items: center;
+    }
+
+    .phones {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-6);
+    }
+
+    .phones__second {
+      margin-top: var(--space-12);
+    }
+
+    .lede {
+      margin-top: var(--space-4);
+      font-size: var(--fs-lg);
+    }
+
+    @media (max-width: 1040px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid > :last-child {
+        order: -1;
+      }
+    }
+
+    /* Both phones stay whole enough to compare, one over the other. */
+    @media (max-width: 680px) {
+      .phones {
+        justify-content: flex-start;
+        gap: 0;
+      }
+
+      .phones__second {
+        margin-left: -150px;
+      }
+    }
+  `,
 })
 export class ShowcaseSectionComponent {
   protected readonly i18n = inject(LanguageService);
-  protected readonly heatColumns = this.generateHeat();
-
-  protected cellColor(intensity: number): string {
-    return PALETTE[intensity];
-  }
-
-  private generateHeat(): number[][] {
-    const cols: number[][] = [];
-    for (let c = 0; c < COLS; c++) {
-      const col: number[] = [];
-      for (let r = 0; r < ROWS; r++) {
-        const seed = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453;
-        const noise = seed - Math.floor(seed);
-        const recencyBoost = c / COLS;
-        const value = Math.min(4, Math.floor((noise * 0.7 + recencyBoost * 0.5) * 5));
-        col.push(Math.max(0, value));
-      }
-      cols.push(col);
-    }
-    return cols;
-  }
 }

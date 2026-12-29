@@ -1,88 +1,80 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { StoreBadgesComponent } from '../../../components/store-badges/store-badges.component';
 import { LanguageService } from '../../../core/i18n/language.service';
-import { CtaButtonComponent } from '../../../components/cta-button/cta-button.component';
 
+/** Closes the page with the ribbon that opens the app's onboarding. */
 @Component({
   selector: 'app-final-cta-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CtaButtonComponent],
+  imports: [StoreBadgesComponent],
   template: `
-    <section class="section finalCta">
-      <div class="container">
-        <div class="card">
-          <div class="card__glow" aria-hidden="true"></div>
-          <h2 class="card__title">{{ i18n.t('home.finalCta.title') }}</h2>
-          <p class="card__lede">{{ i18n.t('home.finalCta.lede') }}</p>
-
-          <div class="card__ctas">
-            <app-cta-button
-              [label]="i18n.t('common.download.ios')"
-              [subLabel]="i18n.t('common.download.comingSoon')"
-              icon="🍎"
-              variant="primary"
-            />
-            <app-cta-button
-              [label]="i18n.t('common.download.android')"
-              [subLabel]="i18n.t('common.download.comingSoon')"
-              icon="▶"
-              variant="ghost"
-            />
-          </div>
-        </div>
+    <section class="final">
+      <svg class="wave" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="wave" d="M-40 190 C 160 190 220 60 420 60 S 700 200 900 200 S 1220 40 1480 40" />
+        </defs>
+        <use href="#wave" stroke="#5a5cea" stroke-width="58" />
+        <use href="#wave" stroke="#6366f1" stroke-width="50" />
+        <use href="#wave" stroke="#7476f3" stroke-width="22" transform="translate(0 -9)" />
+        @for (check of checks; track check.x) {
+          <g [attr.transform]="'translate(' + check.x + ' ' + check.y + ')'">
+            <circle r="46" class="wave__ring" />
+            <circle r="39" fill="#6366f1" />
+            <path d="M-15 1 L-5 11 L16 -11" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        }
+      </svg>
+      <div class="container body">
+        <h2>{{ i18n.t('home.finalCta.title') }}</h2>
+        <p>{{ i18n.t('home.finalCta.lede') }}</p>
+        <app-store-badges />
       </div>
     </section>
   `,
-  styles: [`
-    .card {
-      position: relative;
-      padding: var(--space-16) var(--space-8);
-      text-align: center;
-      background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-bg-elevated) 100%);
-      border: 1px solid var(--color-border-strong);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      isolation: isolate;
+  styles: `
+    .final {
+      padding: var(--space-6) 0 88px;
+      overflow-x: clip;
     }
 
-    .card__glow {
-      position: absolute;
-      inset: -50% -20% auto -20%;
-      height: 600px;
-      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.35) 0%, transparent 60%);
-      filter: blur(60px);
-      z-index: -1;
+    .wave {
+      display: block;
+      width: 100%;
+      height: 260px;
+      fill: none;
     }
 
-    .card__title {
-      font-size: clamp(2.25rem, 5vw, 4rem);
-      background: linear-gradient(135deg, #F8FAFC 0%, #C7D2FE 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: var(--space-5);
+    .wave__ring {
+      fill: var(--surface);
     }
 
-    .card__lede {
+    .body {
+      margin-top: var(--space-8);
+    }
+
+    .body p {
+      margin: var(--space-3) 0 var(--space-6);
       font-size: var(--fs-lg);
-      color: var(--color-text-muted);
-      max-width: 540px;
-      margin: 0 auto var(--space-10);
     }
 
-    .card__ctas {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-4);
-    }
+    @media (max-width: 768px) {
+      .final {
+        padding-bottom: var(--space-16);
+      }
 
-    @media (max-width: 640px) {
-      .card {
-        padding: var(--space-12) var(--space-6);
+      .wave {
+        height: 180px;
       }
     }
-  `],
+  `,
 })
 export class FinalCtaSectionComponent {
   protected readonly i18n = inject(LanguageService);
+
+  /** Points of the wave, close to the middle so that a phone shows them too. */
+  protected readonly checks = [
+    { x: 420, y: 60 },
+    { x: 660, y: 130 },
+    { x: 900, y: 200 },
+  ];
 }

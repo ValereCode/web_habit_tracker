@@ -1,0 +1,83 @@
+.document {
+  max-width: 728px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-16);
+}
+
+.back {
+  display: inline-block;
+  padding-block: var(--space-2);
+  margin-bottom: var(--space-6);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 0.85rem + 3.4vw, 3rem);
+  overflow-wrap: break-word;
+}
+
+.updated {
+  margin-top: var(--space-3);
+}
+
+/* Runs in from the left edge of the screen, like a habit does. */
+.rule {
+  --c: var(--focus);
+
+  width: calc(50vw + 40px);
+  max-width: none;
+  margin: var(--space-8) 0 var(--space-8) calc(50% - 50vw);
+}
+
+.intro {
+  color: var(--text);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+}
+
+section {
+  margin-top: var(--space-10);
+}
+
+section h2,
+.contact h2 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+section p,
+section li {
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-left: var(--space-5);
+  color: var(--text-2);
+  list-style: disc;
+}
+
+li::marker {
+  color: var(--control);
+}
+
+.contact {
+  margin-top: var(--space-12);
+  padding: var(--space-6);
+  background: var(--surface);
+  border-radius: var(--radius-surface);
+}

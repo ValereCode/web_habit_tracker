@@ -1,0 +1,76 @@
+<div class="lane lifted" aria-hidden="true"></div>
+
+<div class="axis" aria-hidden="true">
+  @for (day of pastDays(); track day.ago) {
+    <div class="axis__day" [style.--ago]="day.ago">
+      <span>{{ day.weekday }}</span>
+      <span class="axis__number">{{ day.day }}</span>
+      @if (day.isFull) {
+        <svg class="axis__star" viewBox="0 0 24 24">
+          <path d="M12 2.6l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.8 3.2 1.3-6.5L2.6 9.400l6.600-.8z" />
+        </svg>
+      }
+    </div>
+  }
+  <div class="axis__today">
+    <span>{{ todayLabel().weekday }}</span>
+    <strong>{{ todayLabel().day }}</strong>
+    <span>{{ demo.doneCount() }}/{{ demo.habits.length }}</span>
+  </div>
+</div>
+
+<ul class="rows" [attr.aria-label]="i18n.t('home.board.label')">
+  @for (habit of demo.habits; track habit.nameKey; let i = $index) {
+    <li class="row" [style.--c]="habit.color" [style.--on]="habit.onColor" [style.--i]="i">
+      <div class="row__label">
+        <span class="row__icon" aria-hidden="true">{{ habit.icon }}</span>
+        <span class="row__name">{{ i18n.t(habit.nameKey) }}</span>
+        @if (demo.streak(i) > 1) {
+          <span class="row__streak">{{ demo.streak(i) }} {{ i18n.t('common.days') }}</span>
+        }
+      </div>
+
+      <div class="row__line">
+        <div class="past" aria-hidden="true">
+          @for (thread of habit.weave.threads; track thread.newest) {
+            <span class="thread piece" [style.--newest]="thread.newest" [style.--length]="thread.length"></span>
+          }
+          @for (band of habit.weave.bands; track band.newest) {
+            <span
+              class="ribbon piece"
+              [class.ribbon--cut]="band.isCut"
+              [style.--newest]="band.newest"
+              [style.--length]="band.length"
+            ></span>
+          }
+          @for (ago of habit.weave.missed; track ago) {
+            <span class="missed" [style.--newest]="ago"></span>
+          }
+        </div>
+
+        <div
+          class="today"
+          [class.today--joined]="habit.weave.isYesterdayDone"
+          [class.today--done]="demo.doneToday()[i]"
+          aria-hidden="true"
+        >
+          @if (habit.weave.isAlive) {
+            <span class="thread today__thread"></span>
+          }
+          <span class="ribbon today__ribbon"></span>
+        </div>
+
+        <button
+          type="button"
+          class="disc"
+          role="checkbox"
+          [attr.aria-checked]="demo.doneToday()[i]"
+          [attr.aria-label]="i18n.t(habit.nameKey)"
+          (click)="demo.toggle(i)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5.500 12.500l4.300 4.300L18.500 8" /></svg>
+        </button>
+      </div>
+    </li>
+  }
+</ul>

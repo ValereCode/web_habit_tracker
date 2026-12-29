@@ -14,6 +14,12 @@ export const routes: Routes = [
     title: 'Confidentialité — Obsession',
   },
   {
+    path: 'conditions-utilisation',
+    loadComponent: () =>
+      import('./pages/terms/terms.component').then((m) => m.TermsComponent),
+    title: "Conditions d'utilisation — Obsession",
+  },
+  {
     path: 'contact',
     loadComponent: () =>
       import('./pages/contact/contact.component').then((m) => m.ContactComponent),

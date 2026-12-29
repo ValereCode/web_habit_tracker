@@ -1,0 +1,33 @@
+<article class="document">
+  <a routerLink="/" class="back">{{ i18n.t('common.backHome') }}</a>
+
+  <h1>{{ i18n.t(title()) }}</h1>
+  @if (updated(); as key) {
+    <p class="updated">{{ i18n.t(key) }}</p>
+  }
+  <span class="ribbon ribbon--cut rule" aria-hidden="true"></span>
+  @if (intro(); as key) {
+    <p class="intro">{{ i18n.t(key) }}</p>
+  }
+
+  @for (section of sections(); track section.title) {
+    <section>
+      <h2>{{ i18n.t(section.title) }}</h2>
+      <p>{{ i18n.t(section.body) }}</p>
+      @if (section.points; as points) {
+        <ul>
+          @for (point of points; track point) {
+            <li>{{ i18n.t(point) }}</li>
+          }
+        </ul>
+      }
+    </section>
+  }
+
+  @if (contact(); as note) {
+    <aside class="contact lifted">
+      <h2>{{ i18n.t(note.title) }}</h2>
+      <p>{{ i18n.t(note.body) }}</p>
+    </aside>
+  }
+</article>

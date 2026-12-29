@@ -1,27 +1,45 @@
+/* Same font files as the app, served from this site. */
+@font-face {
+  font-family: 'Syne';
+  src: url('/fonts/Syne-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Tokens mirror habit_tracker/lib/core/colors.dart. Color belongs to habits;
+   everything else is paper and ink. */
 :root {
-  --color-primary: #6366F1;
-  --color-primary-soft: #818CF8;
-  --color-emerald: #10B981;
-  --color-amber: #F59E0B;
-  --color-rose: #F43F5E;
-  --color-sky: #0EA5E9;
-  --color-violet: #8B5CF6;
-  --color-pink: #EC4899;
-  --color-lime: #84CC16;
-
-  --color-bg: #0B1224;
-  --color-bg-elevated: #0F172A;
-  --color-surface: #1E293B;
-  --color-surface-2: #273449;
-  --color-text: #F8FAFC;
-  --color-text-muted: #94A3B8;
-  --color-text-faint: #64748B;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
-
-  --gradient-hero: radial-gradient(60% 80% at 50% 0%, rgba(99, 102, 241, 0.35) 0%, rgba(15, 23, 42, 0) 70%);
-  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
-  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --focus: #6366f1;
+  --focus-fill: #5a5cea;
+  --ink: #0b1224;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -33,38 +51,109 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
   --space-24: 96px;
   --space-32: 128px;
 
   --font-display: 'Syne', system-ui, -apple-system, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
   --fs-lg: 1.125rem;
   --fs-xl: 1.375rem;
-  --fs-2xl: 1.75rem;
-  --fs-3xl: 2.5rem;
-  --fs-4xl: 3.5rem;
-  --fs-5xl: 4.75rem;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 32px;
+  --radius-field: 14px;
+  --radius-surface: 24px;
   --radius-pill: 999px;
 
-  --shadow-glow: 0 0 80px rgba(99, 102, 241, 0.35);
-  --shadow-glow-soft: 0 0 40px rgba(99, 102, 241, 0.2);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.5);
+  /* Same curves as habit_tracker/lib/core/motion.dart. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --press: 110ms;
+  --quick: 180ms;
+  --standard: 240ms;
+}
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 150ms;
-  --duration-base: 280ms;
-  --duration-slow: 600ms;
+:root,
+.theme-light {
+  color-scheme: light;
+  --bg: #f5f6fc;
+  --surface: #ffffff;
+  --surface-muted: #eceef8;
+  --border: #dfe3f1;
+  --text: #131a35;
+  --text-2: #56607f;
+  --faint: #b4bcd6;
+  --control: #7d87a7;
+  --accent: #4f46e5;
+  --danger: #cf1239;
+  --reward: #cc7005;
+  --heat-0: #ebedf7;
+  --heat-1: #d1fae5;
+  --heat-2: #6ee7b7;
+  --heat-3: #10b981;
+  --heat-4: #047857;
+  --shadow: rgb(27 37 89 / 10%);
+  --shadow-soft: rgb(27 37 89 / 6%);
+  --grain: 0.06;
+  --ribbon-edge: #0b1224 28%;
+  --ribbon-sheen: #ffffff 10%;
+  --ribbon-shade: #0b1224 5%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b1224;
+    --surface: #18223c;
+    --surface-muted: #212d4c;
+    --border: #26324f;
+    --text: #f3f6fd;
+    --text-2: #a3afcc;
+    --faint: #46547b;
+    --control: #8290b8;
+    --accent: #a5b0fc;
+    --danger: #fb7185;
+    --reward: #fbbf24;
+    --heat-0: #1c2744;
+    --heat-1: #065f46;
+    --heat-2: #059669;
+    --heat-3: #10b981;
+    --heat-4: #6ee7b7;
+    --shadow: rgb(0 0 0 / 45%);
+    --shadow-soft: rgb(0 0 0 / 25%);
+    --grain: 0.08;
+    --ribbon-edge: #ffffff 18%;
+    --ribbon-sheen: #ffffff 14%;
+    --ribbon-shade: #0b1224 16%;
+  }
+}
+
+/* Repeats the dark tokens so that a part of the page can be dark on its own. */
+.theme-dark {
+  color-scheme: dark;
+  --bg: #0b1224;
+  --surface: #18223c;
+  --surface-muted: #212d4c;
+  --border: #26324f;
+  --text: #f3f6fd;
+  --text-2: #a3afcc;
+  --faint: #46547b;
+  --control: #8290b8;
+  --accent: #a5b0fc;
+  --danger: #fb7185;
+  --reward: #fbbf24;
+  --heat-0: #1c2744;
+  --heat-1: #065f46;
+  --heat-2: #059669;
+  --heat-3: #10b981;
+  --heat-4: #6ee7b7;
+  --shadow: rgb(0 0 0 / 45%);
+  --shadow-soft: rgb(0 0 0 / 25%);
+  --grain: 0.08;
+  --ribbon-edge: #ffffff 18%;
+  --ribbon-sheen: #ffffff 14%;
+  --ribbon-shade: #0b1224 16%;
 }
 
 *,
@@ -80,61 +169,86 @@ body {
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
+  position: relative;
   min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
+  overflow-x: clip;
+  color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+}
+
+/* The grain of the paper, under everything. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/grain.png');
+  opacity: var(--grain);
+  pointer-events: none;
 }
 
 h1,
 h2,
 h3,
-h4 {
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin: 0;
-  color: var(--color-text);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--fs-4xl);
+  font-size: clamp(1.8rem, 1.2rem + 3.9vw, 4.25rem);
 }
 
 h2 {
-  font-size: var(--fs-3xl);
+  font-size: clamp(1.35rem, 0.85rem + 3vw, 2.6rem);
 }
 
 h3 {
-  font-size: var(--fs-xl);
-  letter-spacing: -0.02em;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 
 p {
-  margin: 0;
-  color: var(--color-text-muted);
+  color: var(--text-2);
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
 
@@ -146,36 +260,88 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1168px;
   margin: 0 auto;
-  padding: 0 var(--space-6);
+  padding-inline: var(--space-6);
 }
 
 .section {
-  padding: var(--space-24) 0;
-  position: relative;
-}
-
-.section--tight {
-  padding: var(--space-16) 0;
+  padding-block: 72px;
+  scroll-margin-top: var(--space-16);
 }
 
 @media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  h2 {
-    font-size: 2rem;
-  }
-
   .section {
-    padding: var(--space-16) 0;
+    padding-block: 52px;
   }
 
   .container {
-    padding: 0 var(--space-5);
+    padding-inline: var(--space-5);
   }
+}
+
+.lifted {
+  box-shadow:
+    0 1px 3px var(--shadow),
+    0 6px 16px var(--shadow-soft),
+    0 18px 40px var(--shadow-soft);
+}
+
+/* A run of days: a woven band with two darker lines along its borders.
+   Set --c to the color of the habit and --h to the height. */
+.ribbon {
+  display: block;
+  height: var(--h, 16px);
+  border-radius: 3px;
+  background: var(--c);
+  background:
+    linear-gradient(color-mix(in srgb, var(--c), var(--ribbon-edge)) 0 0) 0 9% / 100% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--c), var(--ribbon-edge)) 0 0) 0 91% / 100% 1px no-repeat,
+    linear-gradient(
+      color-mix(in srgb, var(--c), var(--ribbon-sheen)),
+      var(--c) 45%,
+      color-mix(in srgb, var(--c), var(--ribbon-shade))
+    );
+}
+
+/* The swallowtail of a run that was broken. */
+.ribbon--cut {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--h, 16px) * 0.42) 50%,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Rest days: the run holds by a thread. */
+.thread {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--focus-fill);
+  color: #ffffff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,19 +349,8 @@ img {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
-}
-
-::selection {
-  background: var(--color-primary);
-  color: white;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius: 4px;
 }

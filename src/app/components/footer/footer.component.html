@@ -1,30 +1,32 @@
 <footer class="footer">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <div class="footer__logoRow">
-        <img ngSrc="obsession-icon.png" width="40" height="40" alt="" class="footer__logo" />
-        <span class="footer__name">{{ i18n.t('common.appName') }}</span>
-      </div>
-      <p class="footer__tagline">{{ i18n.t('footer.tagline') }}</p>
+  <div class="container grid">
+    <div class="brand">
+      <p class="brand__name">
+        <span class="brand__tile"><img ngSrc="obsession-icon.png" width="52" height="52" alt="" /></span>
+        {{ i18n.t('common.appName') }}
+      </p>
+      <p>{{ i18n.t('footer.tagline') }}</p>
     </div>
 
-    <div class="footer__col">
-      <h4>{{ i18n.t('footer.product') }}</h4>
-      <a href="/#features">{{ i18n.t('nav.features') }}</a>
-      <a href="/#gamification">{{ i18n.t('nav.gamification') }}</a>
-      <a href="/#languages">{{ i18n.t('home.languages.eyebrow') }}</a>
-    </div>
+    <nav aria-labelledby="footer-product">
+      <h2 id="footer-product">{{ i18n.t('footer.product') }}</h2>
+      <a routerLink="/" fragment="features">{{ i18n.t('nav.features') }}</a>
+      <a routerLink="/" fragment="stats">{{ i18n.t('nav.stats') }}</a>
+      <a routerLink="/" fragment="badges">{{ i18n.t('nav.badges') }}</a>
+      <a routerLink="/" fragment="languages">{{ i18n.t('nav.languages') }}</a>
+    </nav>
 
-    <div class="footer__col">
-      <h4>{{ i18n.t('footer.about') }}</h4>
+    <nav aria-labelledby="footer-about">
+      <h2 id="footer-about">{{ i18n.t('footer.about') }}</h2>
       <a routerLink="/contact">{{ i18n.t('nav.contact') }}</a>
+      <a routerLink="/conditions-utilisation">{{ i18n.t('nav.terms') }}</a>
       <a routerLink="/confidentialite">{{ i18n.t('nav.privacy') }}</a>
       <a routerLink="/mentions-legales">{{ i18n.t('nav.legal') }}</a>
-    </div>
+    </nav>
   </div>
 
-  <div class="container footer__bottom">
-    <span>{{ i18n.t('footer.copyright') }}</span>
-    <span class="footer__built">{{ i18n.t('footer.builtWith') }}</span>
+  <div class="container bottom">
+    <p>{{ i18n.t('footer.copyright') }}</p>
+    <p>{{ i18n.t('footer.builtWith') }}</p>
   </div>
 </footer>

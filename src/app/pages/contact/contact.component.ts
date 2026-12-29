@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -15,7 +15,6 @@ const CONTACT_EMAIL = 'setodji2001@gmail.com';
 export class ContactComponent {
   protected readonly i18n = inject(LanguageService);
   private readonly fb = inject(FormBuilder);
-  protected readonly sent = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
     name: ['', Validators.required],
@@ -34,6 +33,5 @@ export class ContactComponent {
     const mailSubject = encodeURIComponent(`[Obsession] ${subject}`);
     const mailBody = encodeURIComponent(`De: ${name} <${email}>\n\n${message}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-    this.sent.set(true);
   }
 }

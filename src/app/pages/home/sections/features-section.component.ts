@@ -1,82 +1,84 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MonthRibbonComponent } from '../../../components/month-ribbon/month-ribbon.component';
 import { LanguageService } from '../../../core/i18n/language.service';
-import { SectionHeadingComponent } from '../../../components/section-heading/section-heading.component';
-import { FeatureCardComponent } from '../../../components/feature-card/feature-card.component';
+import { TranslationKey } from '../../../core/i18n/translation-keys';
+
+interface Feature {
+  readonly title: TranslationKey;
+  readonly description: TranslationKey;
+}
+
+const FEATURES: readonly Feature[] = [
+  { title: 'home.features.frequency.title', description: 'home.features.frequency.desc' },
+  { title: 'home.features.catchUp.title', description: 'home.features.catchUp.desc' },
+  { title: 'home.features.reminders.title', description: 'home.features.reminders.desc' },
+  { title: 'home.features.customization.title', description: 'home.features.customization.desc' },
+];
 
 @Component({
   selector: 'app-features-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SectionHeadingComponent, FeatureCardComponent],
+  imports: [MonthRibbonComponent],
   template: `
     <section class="section" id="features">
-      <div class="container">
-        <app-section-heading
-          [eyebrow]="i18n.t('home.features.eyebrow')"
-          [title]="i18n.t('home.features.title')"
-          [lede]="i18n.t('home.features.lede')"
-        />
-
-        <div class="grid">
-          <app-feature-card
-            icon="◎"
-            [title]="i18n.t('home.features.today.title')"
-            [description]="i18n.t('home.features.today.desc')"
-            iconBg="linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)"
-          />
-          <app-feature-card
-            icon="▦"
-            [title]="i18n.t('home.features.stats.title')"
-            [description]="i18n.t('home.features.stats.desc')"
-            iconBg="linear-gradient(135deg, #10B981 0%, #059669 100%)"
-          />
-          <app-feature-card
-            icon="✦"
-            [title]="i18n.t('home.features.gamification.title')"
-            [description]="i18n.t('home.features.gamification.desc')"
-            iconBg="linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)"
-          />
-          <app-feature-card
-            icon="◐"
-            [title]="i18n.t('home.features.reminders.title')"
-            [description]="i18n.t('home.features.reminders.desc')"
-            iconBg="linear-gradient(135deg, #EC4899 0%, #BE185D 100%)"
-          />
-          <app-feature-card
-            icon="◈"
-            [title]="i18n.t('home.features.customization.title')"
-            [description]="i18n.t('home.features.customization.desc')"
-            iconBg="linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)"
-          />
-          <app-feature-card
-            icon="◯"
-            [title]="i18n.t('home.features.multilang.title')"
-            [description]="i18n.t('home.features.multilang.desc')"
-            iconBg="linear-gradient(135deg, #84CC16 0%, #4D7C0F 100%)"
-          />
+      <div class="container grid">
+        <div>
+          <h2>{{ i18n.t('home.features.title') }}</h2>
+          <p class="lede">{{ i18n.t('home.features.lede') }}</p>
+          <ul>
+            @for (feature of features; track feature.title) {
+              <li>
+                <h3>{{ i18n.t(feature.title) }}</h3>
+                <p>{{ i18n.t(feature.description) }}</p>
+              </li>
+            }
+          </ul>
         </div>
+        <app-month-ribbon />
       </div>
     </section>
   `,
-  styles: [`
+  styles: `
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-6);
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-12) var(--space-16);
+      align-items: center;
     }
 
-    @media (max-width: 960px) {
+    .lede {
+      margin-top: var(--space-4);
+      font-size: var(--fs-lg);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6) var(--space-8);
+      margin-top: var(--space-10);
+    }
+
+    h3 {
+      margin-bottom: var(--space-1);
+      font-size: 1.0625rem;
+    }
+
+    @media (max-width: 900px) {
       .grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    @media (max-width: 640px) {
-      .grid {
+    @media (max-width: 480px) {
+      ul {
         grid-template-columns: 1fr;
+        gap: var(--space-5);
+        margin-top: var(--space-8);
       }
     }
-  `],
+  `,
 })
 export class FeaturesSectionComponent {
   protected readonly i18n = inject(LanguageService);
+  protected readonly features = FEATURES;
 }

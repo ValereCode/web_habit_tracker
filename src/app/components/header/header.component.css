@@ -30,11 +30,14 @@
   border-radius: var(--radius-pill);
   font-size: 1.0625rem;
   font-weight: 700;
+  /* On the narrowest screens the name takes two lines inside the dock. */
+  line-height: 1.15;
 }
 
 /* The mark is drawn for a dark ground, as on the icon of the app. */
 .brand__tile {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 42px;
   height: 42px;
@@ -107,6 +110,10 @@
 
   .dock {
     gap: var(--space-2);
+  }
+
+  .brand {
+    padding-right: 0;
   }
 
   app-language-toggle {

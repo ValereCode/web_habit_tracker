@@ -30,7 +30,7 @@ export class ContactComponent {
     }
 
     const { name, email, subject, message } = this.form.getRawValue();
-    const mailSubject = encodeURIComponent(`[Obsession] ${subject}`);
+    const mailSubject = encodeURIComponent(`[Habit Ribbon] ${subject}`);
     const mailBody = encodeURIComponent(`De: ${name} <${email}>\n\n${message}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
   }
